@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #0a0a0f;
+}
+
+/* ── Blob drifts ─────────────────────────────── */
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(50px, -40px) scale(1.15); }
+  50%  { transform: translate(-30px, 25px) scale(0.9); }
+  75%  { transform: translate(20px, 45px) scale(1.08); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(1.1); }
+  66% { transform: translate(25px, -20px) scale(0.93); }
+}
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  40% { transform: translate(30px, -50px) scale(1.2) rotate(15deg); }
+  80% { transform: translate(-20px, 20px) scale(0.88) rotate(-10deg); }
+}
+
+/* ── Particles ───────────────────────────────── */
+@keyframes particle-rise {
+  0%   { transform: translateY(0) translateX(0); opacity: var(--op, 0.4); }
+  40%  { opacity: var(--op, 0.4); }
+  100% { transform: translateY(-110vh) translateX(var(--dx, 20px)); opacity: 0; }
+}
+
+/* ── Shooting stars ──────────────────────────── */
+@keyframes shooting-star {
+  0%   { transform: translateX(-200px) translateY(0) rotate(-25deg); opacity: 0; width: 0; }
+  5%   { opacity: 1; }
+  15%  { width: 160px; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(130vw) translateY(-50vh) rotate(-25deg); opacity: 0; }
+}
+@keyframes shooting-star-steep {
+  0%   { transform: translateX(-200px) translateY(0) rotate(-45deg); opacity: 0; width: 0; }
+  5%   { opacity: 1; }
+  15%  { width: 100px; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(110vw) translateY(-80vh) rotate(-45deg); opacity: 0; }
+}
+
+/* ── Ring pulses ─────────────────────────────── */
+@keyframes ring-expand {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ── Twinkle stars ───────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50%       { opacity: var(--tw-op, 0.8); transform: scale(1); }
+}
+
+/* ── Orb drift (big slow ones) ───────────────── */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(var(--ox, 60px), var(--oy, -40px)); }
+}
+
+/* ── Nebula pulse ────────────────────────────── */
+@keyframes nebula-pulse {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50%       { opacity: 0.14; transform: scale(1.15); }
+}
+
+/* ── Page transitions ────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.90); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Forward: current flies left + flips, next enters from right */
+@keyframes page-out-forward {
+  0%   { transform: perspective(1100px) translateX(0)    rotateY(0deg)   scale(1);    opacity: 1; filter: blur(0px); }
+  100% { transform: perspective(1100px) translateX(-60%) rotateY(-28deg) scale(0.72); opacity: 0; filter: blur(6px); }
+}
+@keyframes page-in-forward {
+  0%   { transform: perspective(1100px) translateX(60%)  rotateY(28deg)  scale(0.72); opacity: 0; filter: blur(6px); }
+  100% { transform: perspective(1100px) translateX(0)    rotateY(0deg)   scale(1);    opacity: 1; filter: blur(0px); }
+}
+
+/* Back: current flies right + flips, previous enters from left */
+@keyframes page-out-back {
+  0%   { transform: perspective(1100px) translateX(0)    rotateY(0deg)   scale(1);    opacity: 1; filter: blur(0px); }
+  100% { transform: perspective(1100px) translateX(60%)  rotateY(28deg)  scale(0.72); opacity: 0; filter: blur(6px); }
+}
+@keyframes page-in-back {
+  0%   { transform: perspective(1100px) translateX(-60%) rotateY(-28deg) scale(0.72); opacity: 0; filter: blur(6px); }
+  100% { transform: perspective(1100px) translateX(0)    rotateY(0deg)   scale(1);    opacity: 1; filter: blur(0px); }
+}
+
+/* Results big reveal — scales + spins in dramatically */
+@keyframes page-in-results {
+  0%   { transform: perspective(900px) scale(0.3) rotateZ(-12deg) rotateY(35deg); opacity: 0; filter: blur(20px); }
+  55%  { transform: perspective(900px) scale(1.04) rotateZ(2deg)  rotateY(-3deg); opacity: 1; filter: blur(0); }
+  100% { transform: perspective(900px) scale(1)    rotateZ(0deg)  rotateY(0deg);  opacity: 1; filter: blur(0); }
+}
+
+/* Receipt page — flips on X axis (top-down) */
+@keyframes page-in-receipt {
+  0%   { transform: perspective(900px) translateY(40%) rotateX(-25deg) scale(0.8); opacity: 0; filter: blur(8px); }
+  100% { transform: perspective(900px) translateY(0)   rotateX(0deg)   scale(1);   opacity: 1; filter: blur(0); }
+}
+@keyframes page-out-to-receipt {
+  0%   { transform: perspective(900px) translateY(0)    rotateX(0deg)  scale(1);   opacity: 1; filter: blur(0); }
+  100% { transform: perspective(900px) translateY(-40%) rotateX(25deg) scale(0.8); opacity: 0; filter: blur(8px); }
+}
+
+/* Items page — diagonal spin */
+@keyframes page-in-items {
+  0%   { transform: perspective(900px) translateX(40%) rotateY(20deg) rotateZ(5deg) scale(0.75); opacity: 0; filter: blur(8px); }
+  70%  { transform: perspective(900px) translateX(-2%) rotateY(-2deg) rotateZ(-1deg) scale(1.02); opacity: 1; filter: blur(0); }
+  100% { transform: perspective(900px) translateX(0)   rotateY(0deg)  rotateZ(0deg)  scale(1);    opacity: 1; }
+}
+@keyframes page-out-to-items {
+  0%   { transform: perspective(900px) translateX(0)    rotateY(0deg)   rotateZ(0deg)  scale(1);    opacity: 1; }
+  100% { transform: perspective(900px) translateX(-40%) rotateY(-20deg) rotateZ(-5deg) scale(0.75); opacity: 0; filter: blur(8px); }
+}
+
+/* ── Shimmer ─────────────────────────────────── */
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-150%); }
+  100% { transform: translateX(150%); }
+}
+
+/* ── Button glow ─────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(239,68,68,0.35); }
+  50%       { box-shadow: 0 8px 56px rgba(239,68,68,0.65), 0 0 100px rgba(239,68,68,0.15); }
+}
+
+/* ── Logo float ──────────────────────────────── */
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* ── Bar sweep ───────────────────────────────── */
+@keyframes bar-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Utility classes ─────────────────────────── */
+.animate-fade-in-up {
+  animation: fade-in-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-scale-in {
+  animation: scale-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.btn-press {
+  transition: transform 0.12s ease, opacity 0.12s ease !important;
+}
+.btn-press:active {
+  transform: scale(0.94) !important;
+  opacity: 0.85 !important;
+}
+
+.tilt-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.05) 50%, transparent 65%);
+  animation: shimmer-sweep 4s ease infinite;
+  pointer-events: none;
+}
+
+.glow-cta {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+.logo-float {
+  animation: logo-float 3s ease-in-out infinite;
+}
