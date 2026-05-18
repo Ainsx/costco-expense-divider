@@ -1,5 +1,6 @@
-const BASE = 'http://localhost:8080/api/sessions';
-const RECEIPT_BASE = 'http://localhost:8080/api/receipt';
+const API_ROOT = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+const BASE = `${API_ROOT}/api/sessions`;
+const RECEIPT_BASE = `${API_ROOT}/api/receipt`;
 
 export interface SearchResult {
   query: string;

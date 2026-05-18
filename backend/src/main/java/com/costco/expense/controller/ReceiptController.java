@@ -17,7 +17,6 @@ import java.util.concurrent.Future;
 
 @RestController
 @RequestMapping("/api/receipt")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ReceiptController {
 
     private final ReceiptParserService parser;
