@@ -45,18 +45,27 @@ export async function searchBatch(queries: string[]): Promise<SearchResult[]> {
   return res.json();
 }
 
+function normalizeSession(s: Session): Session {
+  return { ...s, items: s.items ?? [], people: s.people ?? [] };
+}
+
+async function sessionFetch(res: Response): Promise<Session> {
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return normalizeSession(await res.json());
+}
+
 export async function createSession(people: string[]): Promise<Session> {
   const res = await fetch(BASE, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(people),
   });
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function getSession(id: string): Promise<Session> {
   const res = await fetch(`${BASE}/${id}`);
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function addItem(id: string, item: Item): Promise<Session> {
@@ -65,12 +74,12 @@ export async function addItem(id: string, item: Item): Promise<Session> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(item),
   });
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function deleteItem(id: string, index: number): Promise<Session> {
   const res = await fetch(`${BASE}/${id}/items/${index}`, { method: 'DELETE' });
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function updateItem(id: string, index: number, item: Item): Promise<Session> {
@@ -79,7 +88,7 @@ export async function updateItem(id: string, index: number, item: Item): Promise
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(item),
   });
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function setTax(id: string, tax: number): Promise<Session> {
@@ -88,7 +97,7 @@ export async function setTax(id: string, tax: number): Promise<Session> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tax }),
   });
-  return res.json();
+  return sessionFetch(res);
 }
 
 export async function calculate(id: string): Promise<Record<string, number>> {
