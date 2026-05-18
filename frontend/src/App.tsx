@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import SetupPage from './pages/SetupPage';
 import ReceiptPage from './pages/ReceiptPage';
 import ItemsPage from './pages/ItemsPage';
