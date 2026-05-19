@@ -43,9 +43,8 @@ export default function ReceiptPage({ people, onDone, onSkip, onBack }: Props) {
   };
 
   const handleDone = () => {
-    const assigned = items.filter(i => i.owners.length > 0);
-    if (assigned.length === 0) return alert('Assign at least one item.');
-    onDone(assigned.map(({ search: _, ...item }) => item), parsedTax);
+    if (items.length === 0) return alert('No items found.');
+    onDone(items.map(({ search: _, ...item }) => item), parsedTax);
   };
 
   return (
