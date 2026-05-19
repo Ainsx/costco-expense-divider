@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Session, Item } from '../api';
-import { addItem, calculate, deleteItem, getSession, parseReceipt, setTax, updateItem } from '../api';
+import { addItem, addItemsBulk, calculate, deleteItem, getSession, parseReceipt, setTax, updateItem } from '../api';
 
 interface Props {
   sessionId: string;
@@ -39,8 +39,7 @@ export default function ItemsPage({ sessionId, people, preloadedItems, parsedTax
     getSession(sessionId).then(async (s) => {
       if (preloadedItems.length > 0 && s.items.length === 0) {
         setSeeding(true);
-        let updated = s;
-        for (const item of preloadedItems) updated = await addItem(sessionId, item);
+        const updated = await addItemsBulk(sessionId, preloadedItems);
         setSession(updated);
         setSeeding(false);
       } else {

@@ -77,6 +77,15 @@ export async function addItem(id: string, item: Item): Promise<Session> {
   return sessionFetch(res);
 }
 
+export async function addItemsBulk(id: string, items: Item[]): Promise<Session> {
+  const res = await fetch(`${BASE}/${id}/items/bulk`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(items),
+  });
+  return sessionFetch(res);
+}
+
 export async function deleteItem(id: string, index: number): Promise<Session> {
   const res = await fetch(`${BASE}/${id}/items/${index}`, { method: 'DELETE' });
   return sessionFetch(res);

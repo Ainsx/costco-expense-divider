@@ -33,6 +33,11 @@ public class ExpenseController {
         return service.addItem(id, item);
     }
 
+    @PostMapping("/{id}/items/bulk")
+    public Session addItems(@PathVariable String id, @RequestBody List<Item> items) {
+        return service.addItems(id, items);
+    }
+
     @DeleteMapping("/{id}/items/{index}")
     public Session deleteItem(@PathVariable String id, @PathVariable int index) {
         return service.deleteItem(id, index);

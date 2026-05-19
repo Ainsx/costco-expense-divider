@@ -30,6 +30,12 @@ public class ExpenseService {
         return repo.save(session);
     }
 
+    public Session addItems(String sessionId, List<Item> items) {
+        Session session = repo.findById(sessionId).orElseThrow();
+        session.getItems().addAll(items);
+        return repo.save(session);
+    }
+
     public Session deleteItem(String sessionId, int index) {
         Session session = repo.findById(sessionId).orElseThrow();
         List<Item> items = session.getItems();
