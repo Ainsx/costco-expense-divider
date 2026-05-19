@@ -10,11 +10,12 @@ interface Props {
   people: string[];
   onDone: (items: Item[], tax: number) => void;
   onSkip: () => void;
+  onBack: () => void;
 }
 
 const COLORS = ['#ef4444','#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899'];
 
-export default function ReceiptPage({ people, onDone, onSkip }: Props) {
+export default function ReceiptPage({ people, onDone, onSkip, onBack }: Props) {
   const [items, setItems] = useState<EnrichedItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('');
@@ -49,6 +50,10 @@ export default function ReceiptPage({ people, onDone, onSkip }: Props) {
 
   return (
     <div className="max-w-2xl mx-auto pt-4">
+      <button onClick={onBack} className="flex items-center gap-2 mb-6 text-sm font-medium transition-all hover:opacity-100"
+        style={{ color: 'rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', padding: '6px 14px', borderRadius: '999px' }}>
+        ← Back
+      </button>
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-5" style={{ background: 'rgba(59,130,246,0.1)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.2)' }}>
           <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />

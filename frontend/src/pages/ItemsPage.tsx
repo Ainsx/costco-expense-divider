@@ -8,6 +8,7 @@ interface Props {
   preloadedItems: Item[];
   parsedTax: number;
   onDone: (results: Record<string, number>) => void;
+  onBack: () => void;
 }
 
 const COLORS = ['#ef4444','#3b82f6','#8b5cf6','#10b981','#f59e0b','#ec4899'];
@@ -22,7 +23,7 @@ interface EditState {
   shares: Record<string, string>; // person -> percent string
 }
 
-export default function ItemsPage({ sessionId, people, preloadedItems, parsedTax, onDone }: Props) {
+export default function ItemsPage({ sessionId, people, preloadedItems, parsedTax, onDone, onBack }: Props) {
   const [session, setSession] = useState<Session | null>(null);
   const [itemName, setItemName] = useState('');
   const [itemPrice, setItemPrice] = useState('');
@@ -173,6 +174,10 @@ export default function ItemsPage({ sessionId, people, preloadedItems, parsedTax
 
   return (
     <div className="max-w-2xl mx-auto pt-4 flex flex-col gap-5">
+      <button onClick={onBack} className="flex items-center gap-2 self-start text-sm font-medium transition-all hover:opacity-100"
+        style={{ color: 'rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', padding: '6px 14px', borderRadius: '999px' }}>
+        ← Back
+      </button>
       {/* Edit modal */}
       {editState && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)' }}>

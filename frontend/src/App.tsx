@@ -273,6 +273,7 @@ export default function App() {
             people={people}
             onDone={(items, tax) => { setPreloadedItems(items); setParsedTax(tax); goTo('items'); }}
             onSkip={() => goTo('items')}
+            onBack={() => goTo('setup')}
           />
         );
       case 'items':
@@ -283,6 +284,7 @@ export default function App() {
             preloadedItems={preloadedItems}
             parsedTax={parsedTax}
             onDone={handleResults}
+            onBack={() => goTo('receipt')}
           />
         );
       case 'results':
