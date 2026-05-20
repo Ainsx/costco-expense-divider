@@ -39,13 +39,20 @@ export default function ItemsPage({ sessionId, people, preloadedItems, parsedTax
     getSession(sessionId).then(async (s) => {
       if (preloadedItems.length > 0 && s.items.length === 0) {
         setSeeding(true);
-        const updated = await addItemsBulk(sessionId, preloadedItems);
-        setSession(updated);
-        setSeeding(false);
+        try {
+          const updated = await addItemsBulk(sessionId, preloadedItems);
+          setSession(updated);
+        } catch (e) {
+          console.error('Failed to seed items:', e);
+          // Fall back to whatever is in the session already
+          setSession(s);
+        } finally {
+          setSeeding(false);
+        }
       } else {
         setSession(s);
       }
-    });
+    }).catch(() => setSeeding(false));
   }, [sessionId]);
 
   const toggleOwner = (person: string) => setSelectedOwners(prev =>
